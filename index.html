@@ -824,7 +824,6 @@
      ============================================================ -->
 <footer class="site-footer">
     <div class="footer-inner">
-
         <div class="footer-top">
 
             <div class="footer-brand-col">
@@ -841,69 +840,79 @@
                     <span class="development-team-label">Equipo de desarrollo</span>
                     <strong>LAN Studio</strong>
                 </div>
-                <div class="footer-levels">
-                    <span>BeeBot</span>
-                    <span class="footer-dot">•</span>
-                    <span>Rugged</span>
-                    <span class="footer-dot">•</span>
-                    <span>Ludio</span>
-                </div>
             </div>
 
             <nav class="footer-nav" aria-label="Navegación del pie de página">
-
-                <div class="footer-col">
+                <div class="footer-col footer-navigation-col">
                     <h4 class="footer-col-title">Navegación</h4>
-                    <ul class="footer-list">
+                    <ul class="footer-list footer-navigation-list">
                         <li><a href="#hero">Inicio</a></li>
-                        <li><a href="#inicial">BeeBot</a></li>
-                        <li><a href="#primaria">Rugged</a></li>
-                        <li><a href="#secundaria">Ludio</a></li>
+                        <li class="footer-robot-item">
+                            <a href="#inicial" aria-label="BeeBot">
+                                <img src="assets/robots/beebot.png" alt="BeeBot" loading="lazy">
+                                <span>BeeBot</span>
+                            </a>
+                        </li>
+                        <li class="footer-robot-item">
+                            <a href="#primaria" aria-label="Rugged">
+                                <img src="assets/robots/rayet.png" alt="Rugged" loading="lazy">
+                                <span>Rugged</span>
+                            </a>
+                        </li>
+                        <li class="footer-robot-item">
+                            <a href="#secundaria" aria-label="Ludio">
+                                <img src="assets/robots/ludio.png" alt="Ludio" loading="lazy">
+                                <span>Ludio</span>
+                            </a>
+                        </li>
                         <li><a href="#recursos">Recursos</a></li>
                     </ul>
                 </div>
 
-                <div class="footer-col">
+                <div class="footer-col footer-information-col">
                     <h4 class="footer-col-title">Información</h4>
                     <ul class="footer-list">
                         <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
                         <li><a href="#sobre-nosotros">Derechos de autor</a></li>
+                        <li><a href="mailto:">Contacto</a></li>
                     </ul>
                 </div>
 
-                <div class="footer-col">
+                <div class="footer-col footer-tools-col">
                     <h4 class="footer-col-title">Herramientas</h4>
                     <ul class="footer-list">
                         <li>
                             <a href="Recursos_profesores/CronometrosPujllay/index.html"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                Temporizador
-                            </a>
+                               target="_blank" rel="noopener noreferrer">Temporizador</a>
                         </li>
                         <li>
                             <a href="Recursos_profesores/competencia.html"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                Tabla de competencia
-                            </a>
+                               target="_blank" rel="noopener noreferrer">Tabla de competencia</a>
                         </li>
                     </ul>
                 </div>
-
             </nav>
-
         </div>
 
         <div class="footer-bottom">
-            <img class="footer-partner-logo" src="assets/robots/cid.png" alt="CID Pujllay, Centro de Investigación y Desarrollo" width="1953" height="805" loading="lazy" decoding="async">
-            <p class="footer-collaboration">En colaboración con <strong>CID Pujllay</strong> para promover el pensamiento computacional en la educación.</p>
+            <div class="footer-partner">
+                <span class="footer-partner-eyebrow">UNA COLABORACIÓN EDUCATIVA</span>
+                <h3 class="footer-partner-title">
+                    <span>YachayAventura</span>
+                    <span class="footer-partner-plus" aria-hidden="true">+</span>
+                    <img class="footer-partner-logo" src="assets/robots/cid.png"
+                         alt="CID Pujllay, Centro de Investigación y Desarrollo"
+                         width="1953" height="805" loading="lazy" decoding="async">
+                </h3>
+                <p class="footer-collaboration">
+                    En colaboración con CID Pujllay para promover el pensamiento computacional en la educación.
+                </p>
+            </div>
             <p class="footer-copy">
-                © <span id="year"></span> YachayAventura — Plataforma de videojuegos educativos.
-                Todos los derechos reservados.
+                Desarrollado por <strong>LAN Studio</strong><br>
+                © <span id="year"></span> YachayAventura. Todos los derechos reservados.
             </p>
         </div>
-
     </div>
 </footer>
 
