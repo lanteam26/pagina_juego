@@ -5,3 +5,24 @@ html{background:#170e0b;opacity:1;transition:none}html::after{content:"";positio
 @media(max-width:700px) and (orientation:portrait){.turn{display:none!important}}
 @media(max-width:700px) and (orientation:portrait){.activity-heading{padding:6cqw 5.5cqw 0}.activity-heading .page-kicker{font-size:1.8cqw}.activity-right-title{font-size:2.5cqw}.kind-pairs[data-story="cerditos"] .leaf-card-grid{grid-template-columns:1fr;gap:2cqw}.kind-pairs[data-story="cerditos"] .picture-card{width:24cqw;max-height:25cqw}.activity-heading .instructions{font-size:2.3cqw;line-height:1.3}}
 @media(prefers-reduced-motion:reduce){html::after{transition:none}}
+.story-origin {
+  position: absolute;
+  bottom: 5.5cqw;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3cqw;
+  color: #85602f;
+  text-align: center;
+}
+
+.story-origin strong {
+  font: 700 1.35cqw Georgia, serif;
+  letter-spacing: .08em;
+}
+
+.story-origin small {
+  font: .9cqw system-ui;
+}
