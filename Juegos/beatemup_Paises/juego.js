@@ -1753,3 +1753,371 @@ window.addEventListener("load", () => {
     alert("Error al cargar la escena 3D. Revisa la consola (F12).");
   }
 });
+
+
+/* ============================================================
+   DUELO DE NACIONES 3D
+   MEJORA VISUAL DE PERSONAJES Y JEFES
+   Compatible con el juego original
+   No elimina ataques, combos ni animaciones
+   ============================================================ */
+
+(function mejorarModelos3D() {
+
+  // Materiales de alta calidad
+  const material = (color, metal = .65, brillo = 0) =>
+    new THREE.MeshStandardMaterial({
+      color,
+      metalness: metal,
+      roughness: .28,
+      emissive: color,
+      emissiveIntensity: brillo
+    });
+
+  const negro = material(0x101525, .85);
+  const acero = material(0x60758f, .9);
+  const plata = material(0xc8e5ff, .9);
+  const oro = material(0xffc857, .8);
+  const rojo = material(0xff314d, .5, .8);
+  const azul = material(0x00eaff, .5, 1.5);
+  const violeta = material(0x9b46ff, .5, 1.2);
+
+  function agregar(grupo, geometria, mat, x, y, z,
+                   sx=1, sy=1, sz=1) {
+    const mesh = new THREE.Mesh(geometria, mat);
+    mesh.position.set(x,y,z);
+    mesh.scale.set(sx,sy,sz);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    grupo.add(mesh);
+    return mesh;
+  }
+
+  const esfera = r => new THREE.SphereGeometry(r,20,16);
+  const caja = (x,y,z) => new THREE.BoxGeometry(x,y,z);
+  const cono = (r,h) => new THREE.ConeGeometry(r,h,10);
+  const roca = r => new THREE.DodecahedronGeometry(r,1);
+
+  function armaduraHeroe(g) {
+    // Coraza principal
+    agregar(g,caja(1.35,1.1,.35),negro,0,1.85,.55);
+    agregar(g,caja(1.15,.18,.4),plata,0,2.3,.63);
+
+    // Reactor central
+    agregar(g,new THREE.OctahedronGeometry(.34),
+      azul,0,1.88,.82,1,1.2,.5);
+
+    agregar(g,new THREE.TorusGeometry(.4,.055,8,32),
+      plata,0,1.88,.83);
+
+    // Cinturón
+    agregar(g,caja(1.45,.25,.8),acero,0,1.08,.1);
+    agregar(g,caja(.38,.3,.2),oro,0,1.08,.57);
+
+    [-1,1].forEach(s => {
+      // Hombreras
+      agregar(g,roca(.48),plata,s*.98,2.2,0,
+        1.2,.8,1.1);
+
+      // Brazos articulados visualmente
+      const brazo=agregar(g,
+        new THREE.CylinderGeometry(.25,.32,1,12),
+        negro,s*1.12,1.55,0);
+      brazo.rotation.z=s*.22;
+
+      // Guantes
+      agregar(g,caja(.5,.48,.58),
+        acero,s*1.22,.96,.16);
+
+      // Piernas
+      agregar(g,
+        new THREE.CylinderGeometry(.33,.27,.95,12),
+        negro,s*.38,.52,0);
+
+      // Rodilleras
+      agregar(g,roca(.28),
+        plata,s*.38,.48,.38);
+
+      // Botas
+      agregar(g,caja(.65,.3,.9),
+        acero,s*.38,.15,.25);
+    });
+
+    // Casco futurista
+    agregar(g,esfera(.64),negro,0,2.83,0);
+
+    // Visor
+    agregar(g,caja(1.05,.2,.18),
+      azul,0,2.9,.63);
+
+    // Laterales del casco
+    [-1,1].forEach(s=>{
+      agregar(g,roca(.2),plata,s*.63,2.84,0);
+      agregar(g,cono(.16,.4),
+        acero,s*.44,3.45,0)
+        .rotation.z=-s*.3;
+    });
+
+    // Cresta superior
+    agregar(g,cono(.18,.5),
+      oro,0,3.56,0);
+
+    // Placas en la espalda
+    agregar(g,caja(.9,.9,.18),
+      acero,0,1.9,-.65);
+
+    return g;
+  }
+
+  function mejorarBestia(g) {
+    // Melena de púas
+    for(let i=0;i<14;i++){
+      const a=i*Math.PI*2/14;
+      const p=agregar(g,cono(.19,.65),
+        negro,Math.cos(a)*.9,
+        4.55,Math.sin(a)*.8);
+      p.rotation.z=-Math.cos(a)*.6;
+      p.rotation.x=Math.sin(a)*.6;
+    }
+
+    // Cuernos curvados visualmente
+    [-1,1].forEach(s=>{
+      agregar(g,cono(.32,1.15),
+        acero,s*.78,5.12,0)
+        .rotation.z=-s*.55;
+
+      // Colmillos
+      agregar(g,cono(.12,.55),
+        plata,s*.32,3.67,1)
+        .rotation.x=Math.PI;
+
+      // Garras
+      for(let i=0;i<3;i++){
+        agregar(g,cono(.1,.43),
+          plata,s*1.85+(i-1)*.2,
+          .92,.48).rotation.x=.6;
+      }
+    });
+
+    // Armadura salvaje
+    agregar(g,roca(.75),negro,0,2.5,1,
+      1.2,.7,.4);
+  }
+
+  function mejorarGolem(g) {
+    // Placas de piedra
+    for(let i=0;i<9;i++){
+      const a=i*Math.PI*2/9;
+      agregar(g,roca(.38),
+        acero,Math.cos(a)*1.05,
+        2.5+Math.sin(a)*.85,
+        -.65);
+    }
+
+    // Grandes puños rocosos
+    [-1,1].forEach(s=>{
+      agregar(g,roca(.8),
+        negro,s*1.88,1.25,0);
+
+      agregar(g,roca(.65),
+        acero,s*1.45,3.2,.1);
+
+      // Runas
+      agregar(g,caja(.16,.85,.12),
+        oro,s*.55,2.55,1.17)
+        .rotation.z=s*.4;
+    });
+
+    // Cristal de energía
+    agregar(g,new THREE.OctahedronGeometry(.55),
+      azul,0,2.8,1.2,1,1.3,.4);
+
+    // Corona de roca
+    for(let i=-2;i<=2;i++){
+      agregar(g,roca(.28),
+        acero,i*.38,5.17,0);
+    }
+  }
+
+  function mejorarDragon(g) {
+    // Cuernos
+    [-1,1].forEach(s=>{
+      agregar(g,cono(.22,1.15),
+        oro,s*.75,5.18,.1)
+        .rotation.z=-s*.35;
+
+      // Aletas laterales
+      const ala = new THREE.Shape();
+      ala.moveTo(0,0);
+      ala.lineTo(s*2.7,1.6);
+      ala.lineTo(s*3.2,-.8);
+      ala.lineTo(s*1.5,-.35);
+      ala.closePath();
+
+      const membrana = new THREE.Mesh(
+        new THREE.ShapeGeometry(ala),
+        new THREE.MeshStandardMaterial({
+          color:0x6426a8,
+          emissive:0x351070,
+          emissiveIntensity:.5,
+          side:THREE.DoubleSide,
+          transparent:true,
+          opacity:.85
+        })
+      );
+
+      membrana.position.set(0,3.25,-1.3);
+      g.add(membrana);
+    });
+
+    // Escamas dorsales
+    for(let i=0;i<7;i++){
+      agregar(g,cono(.18,.5),
+        oro,0,2+i*.32,-1.1)
+        .rotation.x=-.65;
+    }
+
+    // Hocico
+    agregar(g,caja(1,.35,.8),
+      negro,0,4.05,1.08);
+
+    // Dientes
+    [-1,1].forEach(s=>{
+      agregar(g,cono(.12,.4),
+        plata,s*.32,3.75,1.35)
+        .rotation.x=Math.PI;
+    });
+  }
+
+  function mejorarDemonio(g) {
+    // Cuernos grandes
+    [-1,1].forEach(s=>{
+      agregar(g,cono(.3,1.65),
+        negro,s*.7,5.3,0)
+        .rotation.z=-s*.5;
+
+      agregar(g,cono(.19,.65),
+        rojo,s*1.2,4.2,.5)
+        .rotation.z=s*.65;
+    });
+
+    // Pecho infernal
+    agregar(g,new THREE.OctahedronGeometry(.58),
+      rojo,0,2.65,1.23,1,1.2,.45);
+
+    agregar(g,new THREE.TorusGeometry(.75,.08,8,32),
+      oro,0,2.65,1.24);
+
+    // Espinas
+    for(let i=0;i<7;i++){
+      agregar(g,cono(.2,.75),
+        negro,0,1.6+i*.43,-1.2)
+        .rotation.x=-.7;
+    }
+
+    // Corona
+    for(let i=-2;i<=2;i++){
+      agregar(g,cono(.14,.65),
+        rojo,i*.33,5.4,0);
+    }
+  }
+
+  function mejorarTitan(g) {
+    // Armadura gigantesca
+    agregar(g,roca(1.15),
+      negro,0,3.2,.9,1.4,.8,.55);
+
+    [-1,1].forEach(s=>{
+      // Hombreras masivas
+      agregar(g,roca(.95),
+        acero,s*1.95,3.6,.15);
+
+      // Púas de hombro
+      agregar(g,cono(.34,1.35),
+        oro,s*2.05,4.65,.1);
+
+      // Brazaletes
+      agregar(g,roca(.72),
+        negro,s*2.1,2.15,.1);
+
+      // Cristales laterales
+      agregar(g,caja(.4,1.3,.22),
+        violeta,s*.95,3.35,1.32);
+    });
+
+    // Núcleo central
+    agregar(g,new THREE.OctahedronGeometry(.75),
+      violeta,0,3.25,1.5,1,1.15,.45);
+
+    agregar(g,new THREE.TorusGeometry(.92,.1,8,40),
+      oro,0,3.25,1.55);
+
+    // Corona del titán
+    for(let i=-2;i<=2;i++){
+      agregar(g,cono(.2,.9),
+        acero,i*.38,6.35,0);
+    }
+  }
+
+  // Conservar el creador original del héroe
+  const crearHeroeOriginal = crearHeroe;
+
+  crearHeroe = function() {
+    const g = crearHeroeOriginal();
+    armaduraHeroe(g);
+    return g;
+  };
+
+  // Conservar el creador original de monstruos
+  const crearMonstruoOriginal = crearMonstruo;
+
+  crearMonstruo = function(tipo,color) {
+    const g = crearMonstruoOriginal(tipo,color);
+
+    if(tipo==="bestia") mejorarBestia(g);
+    if(tipo==="golem") mejorarGolem(g);
+    if(tipo==="dragon") mejorarDragon(g);
+    if(tipo==="demonio") mejorarDemonio(g);
+    if(tipo==="titan") mejorarTitan(g);
+
+    return g;
+  };
+
+  // Mejorar el renderizado sin reemplazar el juego
+  const initOriginal = initEscena;
+
+  initEscena = function() {
+    initOriginal();
+
+    renderer.shadowMap.type =
+      THREE.PCFSoftShadowMap;
+
+    renderer.outputEncoding =
+      THREE.sRGBEncoding;
+
+    renderer.toneMapping =
+      THREE.ACESFilmicToneMapping;
+
+    renderer.toneMappingExposure = 1.2;
+
+    // Recrear los personajes iniciales
+    // para aplicar las nuevas geometrías
+    if(jugadorMesh) {
+      scene.remove(jugadorMesh);
+
+      if(jugadorMesh.userData.sombra)
+        scene.remove(jugadorMesh.userData.sombra);
+    }
+
+    jugadorMesh = crearHeroe();
+    jugadorMesh.position.set(X_JUGADOR,0,0);
+    jugadorMesh.rotation.y=Math.PI/2;
+    jugadorMesh.userData.sombra.position.set(
+      X_JUGADOR,.04,0
+    );
+    scene.add(jugadorMesh);
+
+    reemplazarEnemigo("bestia",0x00f0ff);
+  };
+
+})();
